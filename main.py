@@ -53,6 +53,7 @@ def deliver_review(line: str) -> Path:
     target_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or str(Path(__file__).resolve().parent)
     target = Path(target_dir) / "entry.txt"
     target.write_text(line + "\n", encoding="utf-8")
+    os.chmod(target, 0o644)
     if target.read_text(encoding="utf-8") != line + "\n":
         raise SystemExit("entry.txt did not read back byte-identical to the review")
     return target
